@@ -123,7 +123,10 @@ EOF
 }
 
 chpwd() {
-  lsd
+  # Only list for a person at a prompt. Coding agents run every command through a
+  # non-interactive zsh that sources this file, so each `cd` printed a full listing into
+  # their output and ran lsd for nothing.
+  [[ -o interactive ]] && lsd
   if [[ -d •venv ]]; then
     source .venv/bin/activate
   elif [[ -d venv ]]; then
